@@ -94,6 +94,7 @@ One line per decision. Dependencies require rationale (operating rule 6). Interf
 | 2026-11-15 | Token sign-in now, SSO/OIDC later (roadmap) | OIDC needs an IdP and a client library; the session/CSRF layer is independent of how `/login` checks the credential |
 | 2026-11-15 | `duckdb` (optional extra `duckdb`, and dev) | Embedded analytical engine for the zero-install local source and demo; has the read-only/external-access/config-lock switches the adapter needs. Imported only when `FONDACO_ADAPTER=duckdb`, by `discover --duckdb`, or by `fondaco demo` |
 | 2026-11-15 | `pyyaml` (optional extra `duckdb`, and dev) | Reads human-edited `schema.yaml` labels files with `safe_load` (no object construction). JSON labels files need nothing; stdlib has no YAML parser |
+| 2026-12-31 | `sqlglot` pin narrowed to `>=30.31,<30.41` | 30.41.0 (2026-12-17) changed the parser: `CROSS JOIN … ON` no longer parses, so `test_cross_join_detection` gets the fail-closed `unresolved` instead of `detected`. A parser bump is a security change (`AGENTS.md` §2.2), so releases stay on versions the suite has passed on until 30.41 is reviewed |
 
 ## Sign-offs
 

@@ -398,7 +398,7 @@ pure function of (plan, schema labels, configuration, pinned library versions).
 
 | Source of variation | Where | Reaches a decision? |
 |---|---|---|
-| `sqlglot` version | parse trees, node classes, qualifier | **Yes** — pinned `>=30.31,<31`; the `_FORBIDDEN_NODES` denylist is built by `getattr` and would shrink silently if a class were renamed (all present in 30.40). |
+| `sqlglot` version | parse trees, node classes, qualifier | **Yes** — pinned `>=30.31,<30.41`; the `_FORBIDDEN_NODES` denylist is built by `getattr` and would shrink silently if a class were renamed (all present in 30.40). |
 | Dialect configuration | `FONDACO_SQL_DIALECT` | Yes, by design; unknown value refused. |
 | Wall clock | `audit.ts`, session expiry | No (audit field and session lifetime only). |
 | `uuid4`, `secrets` | `plan_id`, session ids, tokens | No. |
