@@ -17,8 +17,8 @@ if every test passes.
 1. `CLAUDE.md` (conventions, fixed layout, frozen interfaces).
 2. `GLOSSARY.md` (the meaning of every term; use only these terms).
 3. The design document for the area you touch in `design/`, and
-   `design/threat-model.md` §4–§5 for anything in `boundary/`, `executor/`,
-   `api/`.
+   `design/threat-model.md` §4–§5 for anything in `llm_airlock/boundary/`, `llm_airlock/executor/`,
+   `llm_airlock/api/`.
 4. `docs/adr/` for decisions already taken in that area.
 
 ## 2. Absolute prohibitions
@@ -29,8 +29,8 @@ an `INTERFACE_CHANGE_REQUEST` in `STATE.md`.
 
 ### 2.1 No fail-open behaviour
 
-- Every error path in `boundary/`, `executor/` and the boundary-facing parts of
-  `api/` ends in the most restrictive outcome available: invalid plan,
+- Every error path in `llm_airlock/boundary/`, `llm_airlock/executor/` and the boundary-facing parts of
+  `llm_airlock/api/` ends in the most restrictive outcome available: invalid plan,
   `restricted` label, deny, `pending_approval`, `AuditError` / HTTP 503. Never
   allow, never "best effort", never partial results.
 - No permissive fallback for missing, malformed or weaker-than-default
@@ -54,8 +54,8 @@ an `INTERFACE_CHANGE_REQUEST` in `STATE.md`.
   or an LLM.
 - No dependency that is itself non-deterministic, heuristic or model-based
   (ML classifiers, fuzzy matchers, LLM-based validators, "smart" SQL
-  rewriters) may be introduced into `boundary/` or into the label path of
-  `executor/`. The planner may use an LLM; the boundary never does.
+  rewriters) may be introduced into `llm_airlock/boundary/` or into the label path of
+  `llm_airlock/executor/`. The planner may use an LLM; the boundary never does.
 - Every dependency is pinned to a compatible range in `pyproject.toml` and
   justified in one line in `DECISIONS.md` (Dependencies table). A bump of
   `sqlglot`, `jsonschema`, `psycopg` or an adapter driver is a security change:
@@ -96,8 +96,8 @@ readers outside the repository:
 
 ## 4. Definition of done for a change to the core
 
-"The core" is `boundary/`, `executor/`, `planner/` (prompt and schema
-serialization), `api/` routes that reach the boundary, and
+"The core" is `llm_airlock/boundary/`, `llm_airlock/executor/`, `llm_airlock/planner/` (prompt and schema
+serialization), `llm_airlock/api/` routes that reach the boundary, and
 `demo/dataset/init/*.sql`. A change there is done only when **all** hold:
 
 1. `/grill-with-docs` ran if the change adds or changes a construct or rule, and

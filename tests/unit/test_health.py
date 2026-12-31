@@ -4,7 +4,7 @@
 
 from fastapi.testclient import TestClient
 
-from api.main import app
+from llm_airlock.api.main import app
 
 
 def test_health_answers_without_database(monkeypatch):

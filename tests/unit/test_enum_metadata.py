@@ -14,7 +14,7 @@ import json
 
 import pytest
 
-from executor.adapters.contract import (
+from llm_airlock.executor.adapters.contract import (
     ENUM_MAX_VALUES,
     AnnotatedSchema,
     Column,
@@ -22,7 +22,7 @@ from executor.adapters.contract import (
     Table,
     enum_metadata_allowed,
 )
-from planner.client import DEFAULT_PROMPT_VERSION, _load_prompt, _schema_payload
+from llm_airlock.planner.client import DEFAULT_PROMPT_VERSION, _load_prompt, _schema_payload
 
 STATUS = ("01", "02", "03")
 

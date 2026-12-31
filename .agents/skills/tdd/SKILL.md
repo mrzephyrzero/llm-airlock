@@ -13,11 +13,11 @@ defense without a test that fails when the defense is removed is not a defense.
 
 This cycle is mandatory for any change under:
 
-- `boundary/` — all of it;
-- `executor/runner.py` and `executor/adapters/` — anything that builds, binds or
+- `llm_airlock/boundary/` — all of it;
+- `llm_airlock/executor/runner.py` and `llm_airlock/executor/adapters/` — anything that builds, binds or
   runs SQL, computes a label, or computes a digest;
 - `demo/dataset/init/03_readonly_role.sql`, `04_audit_log.sql`;
-- `api/main.py` and `api/auth.py` where they call the boundary, the audit log,
+- `llm_airlock/api/main.py` and `llm_airlock/api/auth.py` where they call the boundary, the audit log,
   the budget, or decide approval.
 
 Documentation-only and UI-copy changes are out of scope.
@@ -79,7 +79,7 @@ For every new construct or rule, at least:
 Assert the **machine-readable code** (`ValidationError.code`,
 `PolicyDecision.reason_code`, `QueryAnalysis.reason`), not message text.
 
-### B. Audit chain tampering (`boundary/audit.py`)
+### B. Audit chain tampering (`llm_airlock/boundary/audit.py`)
 
 Every change to sealing, verification, storage or anchoring needs tests that
 mutate a valid log and assert `verify_chain().ok is False` with the expected

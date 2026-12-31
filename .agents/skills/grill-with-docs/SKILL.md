@@ -15,16 +15,16 @@ find it. No code is written while this skill runs.
 Run it, and finish it, **before** writing code or tests for any of:
 
 1. A new or changed element of the plan envelope or a step type
-   (`design/plan-dsl.md`, `boundary/plan_schema.json`, `boundary/validator.py`).
+   (`design/plan-dsl.md`, `llm_airlock/boundary/plan_schema.json`, `llm_airlock/boundary/validator.py`).
 2. A new SQL construct, node type or function accepted by the parser
-   (`boundary/sql_ast.py`: `_ROOT_TYPES`, `_FORBIDDEN_NODES`, `ALLOWED_FUNCTIONS`,
+   (`llm_airlock/boundary/sql_ast.py`: `_ROOT_TYPES`, `_FORBIDDEN_NODES`, `ALLOWED_FUNCTIONS`,
    `foreign_relations`), or a new `SUPPORTED_DIALECTS` entry.
 3. A new label level, propagation rule, egress rule, clearance semantic, guard,
-   or approval criterion (`design/label-model.md`, `boundary/policy.py`,
-   `boundary/guards.py`, `boundary/approval_policy.py`).
+   or approval criterion (`design/label-model.md`, `llm_airlock/boundary/policy.py`,
+   `llm_airlock/boundary/guards.py`, `llm_airlock/boundary/approval_policy.py`).
 4. Any change to the audit log: entry fields, sealed body, canonicalization,
    MAC algorithm, key handling, event names, storage DDL
-   (`boundary/audit.py`, `demo/dataset/init/04_audit_log.sql`), anchoring.
+   (`llm_airlock/boundary/audit.py`, `demo/dataset/init/04_audit_log.sql`), anchoring.
 5. Any term that does not yet appear in `GLOSSARY.md` and that the change needs.
 
 If you are unsure whether a change qualifies, it qualifies.

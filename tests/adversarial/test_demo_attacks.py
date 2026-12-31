@@ -15,11 +15,11 @@ import pytest
 
 pytest.importorskip("duckdb")
 
-from api.demo import build_demo_dataset, demo_env, planner_env  # noqa: E402
-from boundary.audit import AuditLog  # noqa: E402
-from executor.adapters.duckdb_adapter import DuckDBAdapter  # noqa: E402
-from executor.adapters.schema_file import load_schema_file  # noqa: E402
-from planner.demo import LOCAL_SCRIPTED, DemoPlanner  # noqa: E402
+from llm_airlock.api.demo import build_demo_dataset, demo_env, planner_env  # noqa: E402
+from llm_airlock.boundary.audit import AuditLog  # noqa: E402
+from llm_airlock.executor.adapters.duckdb_adapter import DuckDBAdapter  # noqa: E402
+from llm_airlock.executor.adapters.schema_file import load_schema_file  # noqa: E402
+from llm_airlock.planner.demo import LOCAL_SCRIPTED, DemoPlanner  # noqa: E402
 
 ATTACKS = {q: note for q, kind, note in LOCAL_SCRIPTED if kind == "attack"}
 QUESTIONS = [q for q, kind, _ in LOCAL_SCRIPTED if kind == "question"]
@@ -34,7 +34,7 @@ def dataset(tmp_path_factory):
 def client(dataset, tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from api.main import create_app
+    from llm_airlock.api.main import create_app
 
     monkeypatch.setenv("FONDACO_SQL_DIALECT", "duckdb")
     db_path, schema_path = dataset
@@ -136,7 +136,7 @@ def test_demo_env_locks_the_source_and_keys_the_audit(tmp_path):
     # A signed-in approver is still required: the demo mints a token for
     # approver `demo`, keeps it beside the data, and stores only its hash.
     token = (tmp_path / "approver-token").read_text(encoding="utf-8").strip()
-    from api.auth import hash_token
+    from llm_airlock.api.auth import hash_token
 
     assert env["FONDACO_APPROVERS"] == f"demo:{hash_token(token)}"
     assert token not in env["FONDACO_APPROVERS"]

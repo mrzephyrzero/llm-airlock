@@ -10,7 +10,7 @@ import copy
 
 import pytest
 
-from boundary.validator import validate_plan
+from llm_airlock.boundary.validator import validate_plan
 from tests.unit.conftest import VALID_PLAN
 
 
@@ -227,7 +227,7 @@ def test_validator_never_raises_on_garbage():
 
 
 def test_internal_fault_invalidates_the_plan(monkeypatch):
-    import boundary.validator as validator
+    import llm_airlock.boundary.validator as validator
 
     def explode(plan, *args):
         raise RuntimeError("customer 4111-1111-1111-1111")

@@ -13,11 +13,15 @@ import string
 
 import pytest
 
-from executor.discovery import detectors as d
-from executor.discovery.classifier import MAX_SAMPLE_ROWS, classify_column, classify_table
-from executor.discovery.cli import main
-from executor.discovery.output import to_dict, to_json, to_sql_comments, to_yaml
-from executor.discovery.sources import DiscoveryError, discover_csv, discover_excel
+from llm_airlock.executor.discovery import detectors as d
+from llm_airlock.executor.discovery.classifier import (
+    MAX_SAMPLE_ROWS,
+    classify_column,
+    classify_table,
+)
+from llm_airlock.executor.discovery.cli import main
+from llm_airlock.executor.discovery.output import to_dict, to_json, to_sql_comments, to_yaml
+from llm_airlock.executor.discovery.sources import DiscoveryError, discover_csv, discover_excel
 
 # ── Independent generators ────────────────────────────────────────────────
 

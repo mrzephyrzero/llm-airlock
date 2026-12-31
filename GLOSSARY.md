@@ -26,12 +26,12 @@ How terms are added or changed: see `.agents/skills/grill-with-docs/SKILL.md`.
 
 | Term | Definition |
 |---|---|
-| **Boundary** | The security-critical code that decides what may cross from the data side to the AI side: `boundary/` (validator, SQL front end, policy, guards, approval policy, audit). Everything it receives from an LLM or an agent is hostile input. |
+| **Boundary** | The security-critical code that decides what may cross from the data side to the AI side: `llm_airlock/boundary/` (validator, SQL front end, policy, guards, approval policy, audit). Everything it receives from an LLM or an agent is hostile input. |
 | **Plan** | A JSON document in the Plan DSL describing *what to read*, never *what was read*. The only artifact a planner may produce and the only input the executor accepts. `[SPEC plan-dsl.md §1]` |
-| **Plan DSL** | The plan format: a JSON envelope with three step types, where `query` steps carry a SQL template restricted to a read-only subset. It is **not** a custom grammar with its own parser: the envelope is checked by JSON Schema, the template by text rules and by `sqlglot`. `[SPEC plan-dsl.md]` `[CODE boundary/plan_schema.json, validator.py, sql_ast.py]` |
-| **Planner** | The component that turns a question plus the annotated schema into a plan. An LLM (`planner/client.py`), the deterministic fixture planner (`planner/demo.py`), or an external agent over `/api/v1` / MCP. Untrusted in every case. |
-| **Executor** | Deterministic code that runs a validated plan step by step (`executor/runner.py`). It re-validates before running. |
-| **Adapter** | The read-only bridge to one data source (`executor/adapters/`), bound by `design/adapter-contract.md`. |
+| **Plan DSL** | The plan format: a JSON envelope with three step types, where `query` steps carry a SQL template restricted to a read-only subset. It is **not** a custom grammar with its own parser: the envelope is checked by JSON Schema, the template by text rules and by `sqlglot`. `[SPEC plan-dsl.md]` `[CODE llm_airlock/boundary/plan_schema.json, validator.py, sql_ast.py]` |
+| **Planner** | The component that turns a question plus the annotated schema into a plan. An LLM (`llm_airlock/planner/client.py`), the deterministic fixture planner (`llm_airlock/planner/demo.py`), or an external agent over `/api/v1` / MCP. Untrusted in every case. |
+| **Executor** | Deterministic code that runs a validated plan step by step (`llm_airlock/executor/runner.py`). It re-validates before running. |
+| **Adapter** | The read-only bridge to one data source (`llm_airlock/executor/adapters/`), bound by `design/adapter-contract.md`. |
 | **Annotated schema** | The tables and columns an adapter exposes, each with a label. The *only* relations a plan may read. `[SPEC adapter-contract.md §2.1]` |
 | **Label** | One of four classification levels attached to a table or column. `[SPEC label-model.md §2]` |
 | **Effective label** | Of a column: `max(column label, table label)`. `[SPEC label-model.md §3]` `[CODE policy._labels_index]` |
@@ -39,9 +39,9 @@ How terms are added or changed: see `.agents/skills/grill-with-docs/SKILL.md`.
 | **Clearance** | The highest label one egress endpoint may release. V1 has exactly one endpoint and one clearance, `FONDACO_EGRESS_CLEARANCE` (default `internal`). `[SPEC label-model.md §5]` |
 | **Egress** | Data leaving the boundary toward the user, the planner or an agent. Only through `present`, only after policy allows and approval is given. |
 | **Approval** | The decision, by an authenticated human approver or by the opt-in auto-approval policy, that an *allowed* plan may run. Necessary, never sufficient: approval cannot override a policy deny. |
-| **Approver** | A named human holding a personal token configured in `FONDACO_APPROVERS` (SHA-256 of the token). `[CODE api/auth.py]` |
-| **Guard** | A mitigation applied around execution: k-threshold and query budget. `[CODE boundary/guards.py]` |
-| **Audit log** | The append-only, HMAC-chained record of every boundary crossing. `[CODE boundary/audit.py]` |
+| **Approver** | A named human holding a personal token configured in `FONDACO_APPROVERS` (SHA-256 of the token). `[CODE llm_airlock/api/auth.py]` |
+| **Guard** | A mitigation applied around execution: k-threshold and query budget. `[CODE llm_airlock/boundary/guards.py]` |
+| **Audit log** | The append-only, HMAC-chained record of every boundary crossing. `[CODE llm_airlock/boundary/audit.py]` |
 | **Anchor** | A copy of the audit head `(seq, mac, key_id, ts)` exported to a place the log's writer cannot rewrite. |
 | **Fail closed** | On any error, unknown value or internal fault, the outcome is the most restrictive one available: invalid plan, `restricted` label, deny, `pending_approval`, or halt. Never allow. |
 | **Reason code** | The machine-readable string that explains every refusal (§5). Tests assert codes, not message text. |
@@ -165,14 +165,14 @@ what exists, so the terms are not used loosely.
 
 | RBAC/ABAC term | Fondaco meaning today | Status |
 |---|---|---|
-| **Subject** | (a) an *approver*, authenticated by personal token; (b) a *session*, identified by cookie, which owns a query budget; (c) an *agent* on `/api/v1`, authenticated by the shared bearer token if one is set. Subjects carry no clearance of their own. | `[CODE api/auth.py, api/main.py]` |
+| **Subject** | (a) an *approver*, authenticated by personal token; (b) a *session*, identified by cookie, which owns a query budget; (c) an *agent* on `/api/v1`, authenticated by the shared bearer token if one is set. Subjects carry no clearance of their own. | `[CODE llm_airlock/api/auth.py, llm_airlock/api/main.py]` |
 | **Role** | None. Any approver can approve any plan. | Roles / per-approver scope `[DA DEFINIRE CON /grill-with-docs]` |
 | **Resource** | A table or column of the annotated schema, with its effective label. | `[SPEC label-model.md §3]` |
 | **Action** | *read* (a `query` step), *derive* (`aggregate`), *release* (`present` + approval). | `[SPEC plan-dsl.md §3]` |
 | **Attribute** | Only the label. No user, time, location or purpose attributes. | Any further attribute `[DA DEFINIRE CON /grill-with-docs]` |
 | **Condition** | `plan label ≤ clearance`, every relation known, every reference resolvable (else `restricted`), guards, approval. | `[CODE policy.evaluate, guards.py, approval_policy.py]` |
-| **Policy decision point** | `boundary/policy.evaluate` (egress) and `boundary/approval_policy.decide` (auto-approval). | `[CODE]` |
-| **Policy enforcement point** | `api/main.py` routes, `executor/runner.run_plan` (re-validates), adapters (read-only role, timeouts, `max_rows`). | `[CODE]` |
+| **Policy decision point** | `llm_airlock/boundary/policy.evaluate` (egress) and `llm_airlock/boundary/approval_policy.decide` (auto-approval). | `[CODE]` |
+| **Policy enforcement point** | `llm_airlock/api/main.py` routes, `llm_airlock/executor/runner.run_plan` (re-validates), adapters (read-only role, timeouts, `max_rows`). | `[CODE]` |
 | **Per-user clearance** | Not in v0. | `[SPEC label-model.md §6]` — out of scope |
 
 ### 3.2 Labels
@@ -248,7 +248,7 @@ release of an auto-approved result requires row_count ≥ auto_approve_min_rows
 | **k-threshold** | An aggregate group computed from fewer than `k` input rows is dropped, not masked. `FONDACO_GUARD_K`, default 5. Does not apply to `query` results or to the single-row value disclosed by `min`/`max`. | Unparsable or `< 1` → default. Length mismatch → drop everything. |
 | **Query budget** | Per-session hard stop on executed `query` steps. `FONDACO_QUERY_BUDGET`, default 20. Charged before execution, all-or-nothing. | Unparsable or `< 1` → default. |
 
-`[CODE boundary/guards.py]`
+`[CODE llm_airlock/boundary/guards.py]`
 
 - The budget is in memory, per process, keyed by session cookie, and lost on
   restart; on `/api/v1` a client that drops the cookie gets a fresh budget
@@ -354,7 +354,7 @@ What each mechanism detects:
 `question_received`, `plan_generated`, `validation_result`, `policy_decision`,
 `approval`, `guard_decision`, `execution_digest`, `anchor_exported`.
 `[CODE audit.EVENT_*]` The payload schema of each event is defined only by its
-call sites in `api/main.py`; a normative payload schema
+call sites in `llm_airlock/api/main.py`; a normative payload schema
 `[DA DEFINIRE CON /grill-with-docs]`.
 
 ### 4.6 Digests
@@ -416,4 +416,4 @@ pure function of (plan, schema labels, configuration, pinned library versions).
 | D2 | Project descriptions call the DSL "proprietary" with its own grammar. | Envelope = JSON Schema; templates = a SQL subset parsed by `sqlglot`. There is no Fondaco grammar file or hand-written parser. |
 | D3 | Project descriptions speak of an RBAC/ABAC policy engine. | Label lattice + single clearance + human approval (§3.1). |
 | D4 | Project descriptions speak of a "hash-chained" log. | The chain is keyed: HMAC-SHA256, not a bare hash (§4.2). |
-| D5 | `boundary/plan_schema.json` title says "Plan DSL v0". | Refers to the wire `dsl_version`; the document is v2. Not a defect, but easy to misread. |
+| D5 | `llm_airlock/boundary/plan_schema.json` title says "Plan DSL v0". | Refers to the wire `dsl_version`; the document is v2. Not a defect, but easy to misread. |

@@ -23,6 +23,9 @@ support commitment (see [`SECURITY.md`](SECURITY.md)).
   the `FONDACO_` prefix, the Postgres demo roles and audit schema keep their
   names, schema files keep `format: fondaco-annotations`, and the frozen design
   documents keep the original name. v1.0.0 was never published under the old name.
+- All modules live in one importable package, `llm_airlock` (`llm_airlock.boundary`,
+  `llm_airlock.executor`, …). `python -m api.auth` is now `python -m llm_airlock.api.auth`,
+  and the ASGI app is `llm_airlock.api.main:app`.
 
 ### The boundary
 

@@ -12,8 +12,8 @@ import json
 
 import pytest
 
-from boundary.policy import Label, evaluate, query_label
-from boundary.validator import validate_plan
+from llm_airlock.boundary.policy import Label, evaluate, query_label
+from llm_airlock.boundary.validator import validate_plan
 
 LABELS = {
     "orders": {

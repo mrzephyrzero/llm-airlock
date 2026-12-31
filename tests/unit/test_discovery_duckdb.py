@@ -8,11 +8,11 @@ import pytest
 
 duckdb = pytest.importorskip("duckdb")
 
-from api.cli import main as fondaco  # noqa: E402
-from executor.adapters.duckdb_adapter import DuckDBAdapter  # noqa: E402
-from executor.adapters.schema_file import load_schema_file  # noqa: E402
-from executor.discovery.detectors import is_us_ssn  # noqa: E402
-from executor.discovery.sources import DiscoveryError, discover_duckdb  # noqa: E402
+from llm_airlock.api.cli import main as fondaco  # noqa: E402
+from llm_airlock.executor.adapters.duckdb_adapter import DuckDBAdapter  # noqa: E402
+from llm_airlock.executor.adapters.schema_file import load_schema_file  # noqa: E402
+from llm_airlock.executor.discovery.detectors import is_us_ssn  # noqa: E402
+from llm_airlock.executor.discovery.sources import DiscoveryError, discover_duckdb  # noqa: E402
 
 
 @pytest.fixture

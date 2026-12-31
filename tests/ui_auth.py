@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from api.auth import hash_token
+from llm_airlock.api.auth import hash_token
 
 TEST_APPROVERS = ("alice", "bob", "dana", "demo", "integration", "mallory", "attacker")
 

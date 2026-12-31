@@ -9,8 +9,8 @@ tests/integration/test_postgres_adapter.py.
 
 import pytest
 
-from executor.adapters.contract import AdapterError
-from executor.adapters.postgres import PostgresAdapter
+from llm_airlock.executor.adapters.contract import AdapterError
+from llm_airlock.executor.adapters.postgres import PostgresAdapter
 
 # Nothing listens on port 1, so the connection is refused at once. The user,
 # password and database are distinctive so the tests can prove none of them

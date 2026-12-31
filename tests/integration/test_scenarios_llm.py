@@ -42,10 +42,10 @@ SCENARIOS = [
 
 
 def test_scenarios_meet_checkpoint(adapter):
-    from boundary.policy import evaluate
-    from executor.adapters.contract import schema_labels_dict
-    from executor.runner import ExecutorError, run_plan
-    from planner.client import PlannerError, client_from_env
+    from llm_airlock.boundary.policy import evaluate
+    from llm_airlock.executor.adapters.contract import schema_labels_dict
+    from llm_airlock.executor.runner import ExecutorError, run_plan
+    from llm_airlock.planner.client import PlannerError, client_from_env
 
     client = client_from_env()
     schema = adapter.get_schema()

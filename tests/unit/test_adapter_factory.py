@@ -4,10 +4,14 @@
 
 import pytest
 
-from executor.adapters.bigquery import BigQueryAdapter
-from executor.adapters.factory import AdapterConfigError, adapter_from_env, check_dialect
-from executor.adapters.postgres import PostgresAdapter
-from executor.adapters.sqlserver import SqlServerAdapter
+from llm_airlock.executor.adapters.bigquery import BigQueryAdapter
+from llm_airlock.executor.adapters.factory import (
+    AdapterConfigError,
+    adapter_from_env,
+    check_dialect,
+)
+from llm_airlock.executor.adapters.postgres import PostgresAdapter
+from llm_airlock.executor.adapters.sqlserver import SqlServerAdapter
 
 
 def test_default_is_postgres():
@@ -56,7 +60,7 @@ def test_bad_configuration_refuses_to_start(env):
 
 
 def test_app_refuses_to_start_on_mismatch(monkeypatch, tmp_path):
-    from api.main import create_app
+    from llm_airlock.api.main import create_app
 
     monkeypatch.setenv("FONDACO_ADAPTER", "sqlserver")
     monkeypatch.delenv("FONDACO_SQL_DIALECT", raising=False)

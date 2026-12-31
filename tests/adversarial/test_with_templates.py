@@ -9,8 +9,8 @@ columns it actually reads, through any renaming or shadowing.
 
 import pytest
 
-from boundary.policy import evaluate
-from boundary.validator import validate_plan
+from llm_airlock.boundary.policy import evaluate
+from llm_airlock.boundary.validator import validate_plan
 
 LABELS = {
     "orders": {"label": "internal", "columns": {"id": "internal", "region": "internal"}},

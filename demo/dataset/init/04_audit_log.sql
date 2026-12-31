@@ -1,5 +1,5 @@
 -- Append-only audit log storage for FONDACO_AUDIT_BACKEND=postgres
--- (boundary/audit.py, PostgresBackend).
+-- (llm_airlock/boundary/audit.py, PostgresBackend).
 --
 -- Lives in its own schema, never in `public`: the data adapter reads `public`
 -- only, so the audit table is invisible to the planner and unreachable by any

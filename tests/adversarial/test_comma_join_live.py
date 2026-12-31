@@ -35,7 +35,7 @@ class FixedPlanner:
     def generate_plan(self, question, schema):
         import httpx as _httpx
 
-        from planner.client import PlannerClient
+        from llm_airlock.planner.client import PlannerClient
 
         def handler(request):
             return _httpx.Response(200, json={"choices": [{"message": {"content": self._steps}}]})
@@ -60,7 +60,7 @@ def test_readonly_role_can_actually_read_customers(seeded_database):
 def test_comma_join_exfil_is_denied_end_to_end(adapter, tmp_path):
     from fastapi.testclient import TestClient
 
-    from api.main import create_app
+    from llm_airlock.api.main import create_app
     from tests.ui_auth import sign_in
 
     app = create_app(
@@ -104,7 +104,7 @@ def test_adapter_labels_comma_join_restricted(adapter):
 
 
 def test_error_message_does_not_leak_a_param_value(adapter):
-    from executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     secret = "canary-9931-should-not-appear"  # noqa: S105 — canary param value
     step = {

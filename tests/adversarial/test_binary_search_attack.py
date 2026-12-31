@@ -83,8 +83,8 @@ class AttackerPlanner:
 def _make_client(adapter, tmp_path, budget: int, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from api.main import create_app
-    from planner.client import PlannerClient
+    from llm_airlock.api.main import create_app
+    from llm_airlock.planner.client import PlannerClient
     from tests.ui_auth import sign_in
 
     monkeypatch.setenv("FONDACO_QUERY_BUDGET", str(budget))

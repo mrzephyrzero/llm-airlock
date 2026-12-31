@@ -3,7 +3,7 @@
 The 10 scripted demo questions (Checkpoint P3: ≥ 8 must yield a valid,
 policy-passing plan within 2 attempts at clearance `internal`).
 
-These same questions are the **demo-mode fixtures**: `planner/demo.py` holds a
+These same questions are the **demo-mode fixtures**: `llm_airlock/planner/demo.py` holds a
 hand-written, validated plan for each, so `docker compose up` gives a keyless
 demo (no LLM) while every plan still crosses the real boundary. Editing a
 question here means updating its fixture there (the integration test

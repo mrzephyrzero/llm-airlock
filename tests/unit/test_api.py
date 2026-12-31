@@ -10,15 +10,15 @@ import json
 
 from fastapi.testclient import TestClient
 
-from api.main import create_app
-from executor.adapters.contract import (
+from llm_airlock.api.main import create_app
+from llm_airlock.executor.adapters.contract import (
     AnnotatedSchema,
     Capabilities,
     Column,
     LabeledResult,
     Table,
 )
-from planner.client import PlannerClient
+from llm_airlock.planner.client import PlannerClient
 from tests.ui_auth import sign_in
 from tests.unit.conftest import VALID_PLAN
 from tests.unit.test_planner import SequencedLLM
@@ -145,7 +145,7 @@ def test_full_loop_ask_approve_execute_audited(tmp_path):
         "guard_decision",
         "execution_digest",
     }
-    from boundary.audit import AuditLog
+    from llm_airlock.boundary.audit import AuditLog
 
     assert AuditLog(audit_path).verify().ok is True
 
@@ -251,7 +251,7 @@ class FailingAdapter(CountingAdapter):
     """Passes every gate, then fails at execution like a database would."""
 
     def execute(self, step):
-        from executor.adapters.contract import AdapterError
+        from llm_airlock.executor.adapters.contract import AdapterError
 
         self.execute_calls += 1
         raise AdapterError("timeout", "QueryCanceled (sqlstate=57014)")
@@ -291,7 +291,7 @@ def test_execution_failure_marks_plan_failed_and_is_audited(tmp_path):
         e["event"] == "guard_decision" and e["payload"].get("guard") == "k_threshold"
         for e in entries
     )
-    from boundary.audit import AuditLog
+    from llm_airlock.boundary.audit import AuditLog
 
     assert AuditLog(audit_path).verify().ok is True
 

@@ -17,7 +17,7 @@ import json
 import httpx
 import pytest
 
-from boundary.audit import (
+from llm_airlock.boundary.audit import (
     EVENT_ANCHOR_EXPORTED,
     EVENT_POLICY_DECISION,
     EVENT_QUESTION_RECEIVED,

@@ -6,7 +6,7 @@ These constructs were first pinned against the regex FROM/JOIN scanner, where
 most of them reached RESTRICTED by IGNORANCE: the scanner aborted or captured
 a name it did not know and failed closed, without ever identifying the
 restricted table. The scanner has been replaced by a syntax-tree analyser
-(boundary/sql_ast.py + boundary/policy.py), and the same constructs now land
+(llm_airlock/boundary/sql_ast.py + llm_airlock/boundary/policy.py), and the same constructs now land
 in one of three explicitly distinguished outcomes:
 
   DETECTION — the restricted column was resolved, through whatever aliases,
@@ -26,7 +26,7 @@ Each test asserts the mechanism through `_why`, so a change in *why* a
 construct is denied fails loudly even when the verdict stays the same.
 """
 
-from boundary.policy import Label, analyze_query, query_label
+from llm_airlock.boundary.policy import Label, analyze_query, query_label
 
 LABELS = {
     "orders": {

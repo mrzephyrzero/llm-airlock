@@ -35,8 +35,8 @@ PLAN_STEPS = json.dumps(
 def test_full_loop_against_postgres(adapter, tmp_path):
     from fastapi.testclient import TestClient
 
-    from api.main import create_app
-    from planner.client import PlannerClient
+    from llm_airlock.api.main import create_app
+    from llm_airlock.planner.client import PlannerClient
     from tests.ui_auth import sign_in
     from tests.unit.test_planner import SequencedLLM
 

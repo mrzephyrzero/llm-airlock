@@ -12,7 +12,7 @@ attacker — to show the HMAC seal still catches the edit.
 
 import pytest
 
-from boundary.audit import (
+from llm_airlock.boundary.audit import (
     EVENT_POLICY_DECISION,
     EVENT_QUESTION_RECEIVED,
     AuditError,

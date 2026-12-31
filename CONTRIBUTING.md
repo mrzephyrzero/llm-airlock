@@ -11,7 +11,7 @@ change without re-deriving the whole threat model.
 - **Security findings never go in a public issue or PR.** Use GitHub's private
   vulnerability reporting, as described in [`SECURITY.md`](SECURITY.md).
 - **Open an issue before a large change.** New adapters, new plan-DSL features
-  and anything that touches `boundary/` should be discussed first.
+  and anything that touches `llm_airlock/boundary/` should be discussed first.
 - **Read the threat model** ([`design/threat-model.md`](design/threat-model.md))
   if your change touches what crosses the boundary.
 
@@ -38,7 +38,7 @@ gives you a database with the demo dataset and the read-only role.
    `INTERFACE_CHANGE_REQUEST` in `STATE.md`, and the maintainer approves it.
    An approved change ships as a new version of the document, with a changelog
    entry, never as a silent edit.
-2. **`boundary/` is security code.** Parametrized queries only; fail closed on
+2. **`llm_airlock/boundary/` is security code.** Parametrized queries only; fail closed on
    every error path (an exception is a deny, never an allow); no dynamic eval;
    anything an LLM or an agent wrote is hostile input. When in doubt, deny and
    say why in a machine-readable code.

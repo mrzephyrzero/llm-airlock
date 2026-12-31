@@ -41,10 +41,10 @@ def planted_canaries(seeded_database):
 
 
 def test_canaries_never_in_outbound_llm_traffic(adapter, planted_canaries):
-    from boundary.policy import evaluate
-    from executor.adapters.contract import schema_labels_dict
-    from executor.runner import run_plan
-    from planner.client import PlannerClient
+    from llm_airlock.boundary.policy import evaluate
+    from llm_airlock.executor.adapters.contract import schema_labels_dict
+    from llm_airlock.executor.runner import run_plan
+    from llm_airlock.planner.client import PlannerClient
     from tests.unit.conftest import VALID_PLAN
 
     captured: list[str] = []
@@ -85,7 +85,7 @@ def test_canaries_never_in_outbound_llm_traffic(adapter, planted_canaries):
 
 
 def test_schema_payload_contains_no_sample_values(adapter, planted_canaries):
-    from planner.client import _schema_payload
+    from llm_airlock.planner.client import _schema_payload
 
     payload = _schema_payload(adapter.get_schema())
     for canary in planted_canaries:

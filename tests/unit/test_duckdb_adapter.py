@@ -14,10 +14,10 @@ import pytest
 
 duckdb = pytest.importorskip("duckdb")
 
-from executor.adapters.contract import AdapterError  # noqa: E402
-from executor.adapters.duckdb_adapter import DuckDBAdapter, build_database  # noqa: E402
-from executor.adapters.factory import AdapterConfigError, adapter_from_env  # noqa: E402
-from executor.adapters.schema_file import SchemaFileError, load_schema_file  # noqa: E402
+from llm_airlock.executor.adapters.contract import AdapterError  # noqa: E402
+from llm_airlock.executor.adapters.duckdb_adapter import DuckDBAdapter, build_database  # noqa: E402
+from llm_airlock.executor.adapters.factory import AdapterConfigError, adapter_from_env  # noqa: E402
+from llm_airlock.executor.adapters.schema_file import SchemaFileError, load_schema_file  # noqa: E402
 
 SCHEMA_YAML = """\
 format: fondaco-annotations
