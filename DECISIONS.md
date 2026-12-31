@@ -65,6 +65,7 @@ One line per decision. Dependencies require rationale (operating rule 6). Interf
 | 2026-11-15 | The DuckDB engine is locked at open: `read_only=True`, `enable_external_access=false`, no extension autoinstall/autoload, `lock_configuration=true`, timer-based interrupt, memory/thread caps. CSV/Parquet/SQLite sources are loaded first into a new file by a separate, closed connection; SQLite goes through stdlib `sqlite3`, not a DuckDB extension | An in-process engine can read the host filesystem; the boundary already refuses such templates, and the engine must refuse them again on its own (defense in depth). Building before opening keeps the serving connection free of any external access |
 | 2026-11-15 | One `fondaco` command dispatching to `discover`, `mcp`, `serve` (and `demo`) in `api/cli.py`; `fondaco-mcp` kept as an alias | One entry point to document; each subcommand imports only what it drives, so `discover` never loads the web app |
 | 2026-11-15 | `fondaco demo` runs the production boundary on a generated DuckDB dataset with a `local` fixture set (`FONDACO_DEMO_FIXTURES`) of three questions and five attacks; a per-data-directory random audit key; clearance `internal`; human approval unless `--auto-approve`; a real planner only when a key is configured | A 60-second first run that proves the claims on the visitor's own machine. The attacks are the plans a hijacked LLM would emit, so the demo shows the boundary deciding, not a scripted outcome. No published key: a demo audit log cannot be forged by anyone who read this repository |
+| 2026-12-31 | Releases go to PyPI from `.github/workflows/release.yml` through Trusted Publishing (OIDC), with actions pinned by commit | No long-lived PyPI token to store or leak; a tag that is not on `main` or does not match `pyproject.toml` is refused |
 
 ## Dependencies
 
@@ -93,6 +94,7 @@ One line per decision. Dependencies require rationale (operating rule 6). Interf
 | 2026-11-15 | Token sign-in now, SSO/OIDC later (roadmap) | OIDC needs an IdP and a client library; the session/CSRF layer is independent of how `/login` checks the credential |
 | 2026-11-15 | `duckdb` (optional extra `duckdb`, and dev) | Embedded analytical engine for the zero-install local source and demo; has the read-only/external-access/config-lock switches the adapter needs. Imported only when `FONDACO_ADAPTER=duckdb`, by `discover --duckdb`, or by `fondaco demo` |
 | 2026-11-15 | `pyyaml` (optional extra `duckdb`, and dev) | Reads human-edited `schema.yaml` labels files with `safe_load` (no object construction). JSON labels files need nothing; stdlib has no YAML parser |
+| 2026-12-31 | `sqlglot` pin narrowed to `>=30.31,<30.41` | 30.41.0 (2026-12-17) changed the parser: `CROSS JOIN … ON` no longer parses, so `test_cross_join_detection` gets the fail-closed `unresolved` instead of `detected`. A parser bump is a security change (`AGENTS.md` §2.2), so releases stay on versions the suite has passed on until 30.41 is reviewed |
 
 ## Sign-offs
 
