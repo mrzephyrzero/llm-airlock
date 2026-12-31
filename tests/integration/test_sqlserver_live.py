@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from executor.adapters.contract import AdapterError
+from llm_airlock.executor.adapters.contract import AdapterError
 
 ADMIN = os.environ.get("FONDACO_TEST_MSSQL_ADMIN")
 pytestmark = pytest.mark.skipif(not ADMIN, reason="FONDACO_TEST_MSSQL_ADMIN not set")
@@ -77,7 +77,7 @@ def server():
 
 
 def _adapter(conn_str, **kwargs):
-    from executor.adapters.sqlserver import SqlServerAdapter
+    from llm_airlock.executor.adapters.sqlserver import SqlServerAdapter
 
     return SqlServerAdapter(conn_str, schema=SCHEMA, **kwargs)
 
@@ -181,7 +181,7 @@ def test_a_single_object_grant_is_enough_to_refuse(server):
 
 
 def test_wrong_default_schema_is_refused(server):
-    from executor.adapters.sqlserver import SqlServerAdapter
+    from llm_airlock.executor.adapters.sqlserver import SqlServerAdapter
 
     with pytest.raises(AdapterError) as excinfo:
         SqlServerAdapter(server, schema="dbo").get_schema()

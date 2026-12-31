@@ -26,7 +26,7 @@ import json
 
 import pytest
 
-from boundary.audit import (
+from llm_airlock.boundary.audit import (
     EVENT_POLICY_DECISION,
     EVENT_QUESTION_RECEIVED,
     GENESIS_MAC,

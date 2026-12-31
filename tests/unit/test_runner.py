@@ -4,8 +4,8 @@
 
 import pytest
 
-from executor.adapters.contract import Capabilities, LabeledResult
-from executor.runner import ExecutorError, run_plan
+from llm_airlock.executor.adapters.contract import Capabilities, LabeledResult
+from llm_airlock.executor.runner import ExecutorError, run_plan
 
 
 class FakeAdapter:
@@ -183,7 +183,7 @@ def test_unexpected_adapter_fault_is_executor_fault(valid_plan):
 
 def test_adapter_error_is_wrapped_in_executor_error(valid_plan):
     # Callers of run_plan handle one error type; the adapter's kind survives.
-    from executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     adapter = FaultingAdapter(AdapterError("timeout", "QueryCanceled (sqlstate=57014)"))
     with pytest.raises(ExecutorError) as excinfo:

@@ -12,7 +12,7 @@ Read ONLY: this file, `STATE.md`, `AGENTS.md`, `GLOSSARY.md`, and the design doc
 2. **`STATE.md` is the single source of progress truth.** At the end of every work block: update it (current phase, last completed checkpoint, open questions, next action), commit, stop. A new session must be able to resume from `STATE.md` alone.
 3. **Checkpoints are gates.** A phase is complete only when every checkpoint item passes. If one cannot pass, write the blocker in `STATE.md` and stop — never widen scope to work around it.
 4. **The three frozen interfaces may not be modified by Claude Code**: `design/plan-dsl.md`, `design/label-model.md`, `design/adapter-contract.md`. If implementation reveals a flaw, file it in `STATE.md` under `INTERFACE_CHANGE_REQUEST` and stop. Only the human approves interface changes — versioned, never silently edited.
-5. **Boundary code is security code.** Everything under `/boundary`: parametrized queries only, fail closed on every error path, no dynamic eval, LLM input treated as hostile. Written expecting attack (adversarial review in Phase 7).
+5. **Boundary code is security code.** Everything under `/llm_airlock/boundary`: parametrized queries only, fail closed on every error path, no dynamic eval, LLM input treated as hostile. Written expecting attack (adversarial review in Phase 7).
 6. **No new dependencies without justification.** Every package gets one line of rationale in `DECISIONS.md`. Prefer stdlib.
 7. **Tests accompany code in the same session** — Phase 7 is adversarial testing, not first testing.
 8. **Commit style:** small commits, imperative messages, phase-prefixed (`P3: add plan executor happy path`).
@@ -42,23 +42,24 @@ New phase → new session. Mid-phase resume → read `STATE.md` first. Never pas
   adapter-contract.md     # Adapter interface v0 (FROZEN)
   threat-model.md         # Adversarial pass: 14 attacks and their outcomes
   prior-art.md            # Positioning against existing work
-/boundary/                # Security-critical core (small, reviewed)
-  validator.py            # Plan validation against DSL schema + structural rules
-  policy.py               # Label/egress policy engine
-  guards.py               # Cardinality threshold, per-session query budget
-  audit.py                # Append-only audit log
-/planner/
-  client.py               # LLM client (schema+question in, plan out)
-  demo.py                 # Deterministic fixture planner, no LLM
-  prompts/                # Versioned prompt templates
-/executor/
-  runner.py               # Executes validated plans, deterministic
-  adapters/
-    contract.py           # Types the adapter contract is written against
-    postgres.py           # First adapter
-/api/
-  main.py                 # FastAPI app: ask → plan → approve → execute
-  ui/                     # Approval + audit views (Jinja + htmx)
+/llm_airlock/             # The one importable package; everything it ships is under it
+  boundary/                # Security-critical core (small, reviewed)
+    validator.py            # Plan validation against DSL schema + structural rules
+    policy.py               # Label/egress policy engine
+    guards.py               # Cardinality threshold, per-session query budget
+    audit.py                # Append-only audit log
+  planner/
+    client.py               # LLM client (schema+question in, plan out)
+    demo.py                 # Deterministic fixture planner, no LLM
+    prompts/                # Versioned prompt templates
+  executor/
+    runner.py               # Executes validated plans, deterministic
+    adapters/
+      contract.py           # Types the adapter contract is written against
+      postgres.py           # First adapter
+  api/
+    main.py                 # FastAPI app: ask → plan → approve → execute
+    ui/                     # Approval + audit views (Jinja + htmx)
 /demo/
   dataset/                # Synthetic warehouse-flavored dataset + loader
   scenarios.md            # 10 scripted demo questions
@@ -70,6 +71,10 @@ New phase → new session. Mid-phase resume → read `STATE.md` first. Never pas
 CLAUDE.md  AGENTS.md  GLOSSARY.md  STATE.md  DECISIONS.md  ROADMAP.md  SECURITY.md  README.md
 CONTRIBUTING.md  LICENSE  NOTICE  Dockerfile  docker-compose.yml  docker-compose.demo.yml
 ```
+
+**Paths in `/design/` and in dated entries** (`DECISIONS.md`, `STATE.md`,
+`docs/adr/`) predate the package: read `boundary/…` there as
+`llm_airlock/boundary/…`, and likewise for `api/`, `planner/` and `executor/`.
 
 **Published vs local.** Everything above is published. The artifacts that served
 the *construction* of the project rather than a reader of it stay on disk and are

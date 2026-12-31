@@ -7,9 +7,9 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from api.main import create_app
-from boundary.approval_policy import ApprovalPolicy
-from planner.client import PlannerClient
+from llm_airlock.api.main import create_app
+from llm_airlock.boundary.approval_policy import ApprovalPolicy
+from llm_airlock.planner.client import PlannerClient
 from tests.ui_auth import sign_in
 from tests.unit.conftest import VALID_PLAN
 from tests.unit.test_api import CountingAdapter, _good_steps, _restricted_steps

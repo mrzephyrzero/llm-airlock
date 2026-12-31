@@ -4,7 +4,7 @@
 
 import pytest
 
-from boundary.guards import (
+from llm_airlock.boundary.guards import (
     DEFAULT_K,
     DEFAULT_QUERY_BUDGET,
     BudgetExceeded,

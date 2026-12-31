@@ -6,14 +6,14 @@ import json
 
 import pytest
 
-from executor.adapters.annotations import (
+from llm_airlock.executor.adapters.annotations import (
     ANNOTATIONS_ENV,
     AnnotationsError,
     annotations_from_env,
     apply_annotations,
     load_annotations,
 )
-from executor.adapters.contract import Column, Table
+from llm_airlock.executor.adapters.contract import Column, Table
 
 
 def _doc(columns, table="orders"):
@@ -105,8 +105,8 @@ def test_env_loading(tmp_path):
 
 
 def test_discovery_output_round_trips_into_the_overlay(tmp_path):
-    from executor.discovery.classifier import classify_table
-    from executor.discovery.output import to_json
+    from llm_airlock.executor.discovery.classifier import classify_table
+    from llm_airlock.executor.discovery.output import to_json
 
     finding = classify_table("orders", [("status", "text"), ("email", "text")],
                              [("01", "a@x.it"), ("02", "b@x.it")] * 3)  # fmt: skip

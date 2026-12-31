@@ -57,8 +57,8 @@ bigquery = ["google-cloud-bigquery>=3.30,<4"]
 duckdb = ["duckdb>=1.1,<2", "pyyaml>=6,<7"]
 
 [project.scripts]
-llm-airlock = "api.cli:main"
-llm-airlock-mcp = "api.mcp_server:main"
+llm-airlock = "llm_airlock.api.cli:main"
+llm-airlock-mcp = "llm_airlock.api.mcp_server:main"
 
 [dependency-groups]
 dev = [
@@ -79,7 +79,7 @@ build-backend = "hatchling.build"
 exclude = ["/.github/assets"]  # the README's demo GIF is served from GitHub
 
 [tool.hatch.build.targets.wheel]
-packages = ["api", "boundary", "planner", "executor"]
+packages = ["llm_airlock"]
 
 [tool.ruff]
 target-version = "py312"

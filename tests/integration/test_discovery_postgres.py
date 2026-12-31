@@ -4,8 +4,8 @@
 
 import json
 
-from executor.discovery.output import to_json
-from executor.discovery.sources import discover_postgres
+from llm_airlock.executor.discovery.output import to_json
+from llm_airlock.executor.discovery.sources import discover_postgres
 from tests.integration.conftest import requires_db
 
 pytestmark = requires_db
@@ -25,8 +25,8 @@ def test_discover_postgres_proposes_labels_without_leaking_values(seeded_databas
 
 
 def test_overlay_reaches_the_adapter_schema_only_where_labels_allow(seeded_database, tmp_path):
-    from executor.adapters.annotations import load_annotations
-    from executor.adapters.postgres import PostgresAdapter
+    from llm_airlock.executor.adapters.annotations import load_annotations
+    from llm_airlock.executor.adapters.postgres import PostgresAdapter
 
     doc = {"format": "fondaco-annotations", "version": 1, "tables": [
         {"name": "orders", "columns": [

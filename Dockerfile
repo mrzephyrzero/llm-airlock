@@ -8,10 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY pyproject.toml README.md ./
-COPY api ./api
-COPY boundary ./boundary
-COPY planner ./planner
-COPY executor ./executor
+COPY llm_airlock ./llm_airlock
 
 # The image also carries the MCP server (`llm-airlock mcp`), run as its own
 # process, and DuckDB for the zero-config demo (docker-compose.demo.yml).
@@ -26,4 +23,4 @@ RUN useradd --system --uid 10001 --home-dir /nonexistent --shell /usr/sbin/nolog
 USER airlock
 
 EXPOSE 8000
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "llm_airlock.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

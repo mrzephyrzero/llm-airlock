@@ -12,9 +12,9 @@ denied absolutely by policy — never relabelled `restricted` and allowed.
 
 import pytest
 
-from boundary.policy import Label, evaluate, query_label
-from boundary.sql_ast import SUPPORTED_DIALECTS, SqlRejected, parse_template
-from boundary.validator import validate_plan
+from llm_airlock.boundary.policy import Label, evaluate, query_label
+from llm_airlock.boundary.sql_ast import SUPPORTED_DIALECTS, SqlRejected, parse_template
+from llm_airlock.boundary.validator import validate_plan
 
 LABELS = {
     "employees": {

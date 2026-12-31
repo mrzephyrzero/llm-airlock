@@ -39,7 +39,7 @@ services:
       # It never opens the approval UI and must differ from every approver token.
       FONDACO_API_TOKEN: ${FONDACO_API_TOKEN:-}
       # Approvers for the UI: "name:sha256hex" entries from
-      # `python -m api.auth new-approver <name>`. Unset = a one-time token for
+      # `python -m llm_airlock.api.auth new-approver <name>`. Unset = a one-time token for
       # 'admin' is printed to `docker compose logs app` at every start.
       FONDACO_APPROVERS: ${FONDACO_APPROVERS:-}
       FONDACO_UI_SESSION_TTL_S: ${FONDACO_UI_SESSION_TTL_S:-28800}

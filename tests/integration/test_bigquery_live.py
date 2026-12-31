@@ -21,7 +21,7 @@ import time
 
 import pytest
 
-from executor.adapters.contract import AdapterError
+from llm_airlock.executor.adapters.contract import AdapterError
 
 ENDPOINT = os.environ.get("FONDACO_TEST_BQ_EMULATOR")
 pytestmark = pytest.mark.skipif(not ENDPOINT, reason="FONDACO_TEST_BQ_EMULATOR not set")
@@ -98,7 +98,7 @@ def client():
 
 
 def _adapter(client, **kwargs):
-    from executor.adapters.bigquery import BigQueryAdapter
+    from llm_airlock.executor.adapters.bigquery import BigQueryAdapter
 
     return BigQueryAdapter(PROJECT, DATASET, client=client, **kwargs)
 

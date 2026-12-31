@@ -278,7 +278,7 @@ models) is reachable through the same code path.
 
 Even when every individual plan is valid and policy-approved, a *sequence* of
 aggregate questions can binary-search a single row's value. Two guards
-(`boundary/guards.py`) raise the cost and make it visible — they do not close
+(`llm_airlock/boundary/guards.py`) raise the cost and make it visible — they do not close
 the channel:
 
 - **k-threshold** (`FONDACO_GUARD_K`, default 5): any aggregate group computed
@@ -311,7 +311,7 @@ Only named approvers can open the UI, see plans and decide on them. Mint a
 token per person and configure the hashes, never the tokens:
 
 ```bash
-python -m api.auth new-approver alice
+python -m llm_airlock.api.auth new-approver alice
 # token (give it to alice, store nowhere else): …
 # FONDACO_APPROVERS entry: alice:3b1f…
 FONDACO_APPROVERS="alice:3b1f…,bob:9c0e…"   # or FONDACO_APPROVERS_FILE=/run/secrets/approvers
@@ -511,10 +511,10 @@ ships *because* it shows real bugs caught, not despite it. Known residual risks:
 | Path | What lives here |
 |---|---|
 | `design/` | Frozen interfaces (plan DSL, label model, adapter contract) + threat model |
-| `boundary/` | Security core: `validator`, `policy` (+ `sql_ast` parser front end), `guards`, `audit` |
-| `planner/` | Blind LLM planner (`client`) + the demo fixture planner (`demo`) + prompts |
-| `executor/` | Deterministic plan runner + `adapters/` (Postgres, DuckDB, SQL Server, BigQuery) + `discovery/` (`llm-airlock discover`) |
-| `api/` | FastAPI app + Jinja/htmx approval & audit UI + JSON API v1 + MCP server (`mcp_server`) + `llm-airlock` CLI (`cli`) and `llm-airlock demo` (`demo`) |
+| `llm_airlock/boundary/` | Security core: `validator`, `policy` (+ `sql_ast` parser front end), `guards`, `audit` |
+| `llm_airlock/planner/` | Blind LLM planner (`client`) + the demo fixture planner (`demo`) + prompts |
+| `llm_airlock/executor/` | Deterministic plan runner + `adapters/` (Postgres, DuckDB, SQL Server, BigQuery) + `discovery/` (`llm-airlock discover`) |
+| `llm_airlock/api/` | FastAPI app + Jinja/htmx approval & audit UI + JSON API v1 + MCP server (`mcp_server`) + `llm-airlock` CLI (`cli`) and `llm-airlock demo` (`demo`) |
 | `demo/` | Synthetic dataset loader + the 10 scripted `scenarios.md` |
 | `tests/` | `unit/`, `integration/`, `adversarial/` |
 | `GLOSSARY.md`, `AGENTS.md`, `.agents/skills/`, `docs/adr/` | Ubiquitous language, rules for coding agents, agent skills, architecture decision records |
@@ -525,7 +525,7 @@ Config surface is documented in `.env.example`.
 
 Contributions are welcome — read [`CONTRIBUTING.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/CONTRIBUTING.md) first:
 the three interfaces in `design/` are frozen and change only through a
-versioned request, and anything under `boundary/` is security code with its
+versioned request, and anything under `llm_airlock/boundary/` is security code with its
 own rules. Report vulnerabilities privately as described in
 [`SECURITY.md`](https://github.com/mrzephyrzero/llm-airlock/blob/main/SECURITY.md), never in a public issue.
 

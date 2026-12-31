@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 the llm-airlock contributors
-"""Fail-closed branches of the AST label analyser (boundary/policy.py).
+"""Fail-closed branches of the AST label analyser (llm_airlock/boundary/policy.py).
 
 Every malformed schema shape and every internal fault must come out
 `restricted` (or denied) — never an exception, never a lower label.
@@ -8,8 +8,8 @@ Every malformed schema shape and every internal fault must come out
 
 import pytest
 
-import boundary.policy as policy
-from boundary.policy import Label, analyze_query, evaluate, query_label
+import llm_airlock.boundary.policy as policy
+from llm_airlock.boundary.policy import Label, analyze_query, evaluate, query_label
 
 GOOD = {"orders": {"label": "internal", "columns": {"region": "internal"}}}
 

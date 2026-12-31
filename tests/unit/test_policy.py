@@ -4,7 +4,7 @@
 
 import pytest
 
-from boundary.policy import Label, LabelError, evaluate
+from llm_airlock.boundary.policy import Label, LabelError, evaluate
 
 SCHEMA = {
     "products": {"label": "public", "columns": {"name": "public", "price": "public"}},
@@ -220,7 +220,7 @@ def test_unanticipated_fault_from_hostile_input_is_a_deny():
 def test_internal_fault_detail_carries_the_type_not_the_message(monkeypatch):
     # A fault raised from inside the engine, carrying something that must not
     # travel: the decision reports the exception's type and nothing else.
-    import boundary.policy as policy
+    import llm_airlock.boundary.policy as policy
 
     def explode(plan, schema_labels, *args):
         raise RuntimeError("customer 4111-1111-1111-1111")

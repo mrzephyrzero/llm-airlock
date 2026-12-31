@@ -33,8 +33,8 @@ def test_column_label_raises_its_table_against_real_schema(adapter):
     # that never touches salary stays internal, one that reads salary anywhere —
     # including only in a filter — is restricted. Read off a real Postgres
     # schema rather than a hand-built fixture.
-    from boundary.policy import Label, query_label
-    from executor.adapters.contract import schema_labels_dict
+    from llm_airlock.boundary.policy import Label, query_label
+    from llm_airlock.executor.adapters.contract import schema_labels_dict
 
     schema = adapter.get_schema()
     tables = {t.name: t for t in schema.tables}
@@ -89,8 +89,8 @@ def test_execute_binds_params_and_labels(adapter):
 
 
 def test_row_overflow_errors_rather_than_truncates(seeded_database):
-    from executor.adapters.contract import AdapterError
-    from executor.adapters.postgres import PostgresAdapter
+    from llm_airlock.executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.postgres import PostgresAdapter
 
     small = PostgresAdapter(seeded_database, max_rows=100)
     with pytest.raises(AdapterError) as excinfo:
@@ -99,7 +99,7 @@ def test_row_overflow_errors_rather_than_truncates(seeded_database):
 
 
 def test_errors_are_sanitized(adapter):
-    from executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     secret = "customer-secret-value"  # noqa: S105 — canary param value, not a credential
     with pytest.raises(AdapterError) as excinfo:
@@ -115,7 +115,7 @@ def test_errors_are_sanitized(adapter):
 
 
 def test_only_query_steps_accepted(adapter):
-    from executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     with pytest.raises(AdapterError):
         adapter.execute({"id": "s1", "type": "aggregate", "input": "s0"})
@@ -130,8 +130,8 @@ def test_only_query_steps_accepted(adapter):
 def test_failing_catalog_read_is_a_schema_error(adapter, monkeypatch):
     # Point the catalog query at a relation that does not exist: Postgres
     # raises UndefinedTable (42P01) while the schema is being read.
-    import executor.adapters.postgres as pg
-    from executor.adapters.contract import AdapterError
+    import llm_airlock.executor.adapters.postgres as pg
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     monkeypatch.setattr(pg, "_SCHEMA_SQL", "SELECT * FROM fondaco_no_such_relation")
     with pytest.raises(AdapterError) as excinfo:
@@ -144,7 +144,7 @@ def test_statement_without_a_result_set_is_refused(adapter):
     # SET is legal in a read-only transaction and returns no rows description.
     # The validator would never let it through; this is the adapter's own
     # guard behind it.
-    from executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.contract import AdapterError
 
     with pytest.raises(AdapterError) as excinfo:
         adapter.execute(_step("SET statement_timeout = 5000"))
@@ -155,8 +155,8 @@ def test_statement_without_a_result_set_is_refused(adapter):
 def test_statement_timeout_is_a_timeout_error(seeded_database):
     # A real server-side cancellation: a one-second statement timeout against
     # a three-second sleep. QueryCanceled carries SQLSTATE 57014.
-    from executor.adapters.contract import AdapterError
-    from executor.adapters.postgres import PostgresAdapter
+    from llm_airlock.executor.adapters.contract import AdapterError
+    from llm_airlock.executor.adapters.postgres import PostgresAdapter
 
     slow = PostgresAdapter(seeded_database, statement_timeout_s=1)
     with pytest.raises(AdapterError) as excinfo:

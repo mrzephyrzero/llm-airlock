@@ -41,7 +41,7 @@ HAND_WRITTEN_PLAN = {
 
 
 def test_hand_written_plan_runs_end_to_end(adapter):
-    from executor.runner import run_plan
+    from llm_airlock.executor.runner import run_plan
 
     result = run_plan(HAND_WRITTEN_PLAN, adapter)
     assert result.columns == ("region", "n_orders", "revenue")
@@ -52,7 +52,7 @@ def test_hand_written_plan_runs_end_to_end(adapter):
 
 
 def test_multi_step_label_propagation_on_restricted_table(adapter):
-    from executor.runner import run_plan
+    from llm_airlock.executor.runner import run_plan
 
     plan = {
         "dsl_version": "v0",

@@ -66,7 +66,7 @@ def planted_canaries(seeded_database):
 def test_no_canary_in_real_outbound_payload(adapter, planted_canaries):
     import psycopg
 
-    from planner.client import PlannerClient, PlannerError
+    from llm_airlock.planner.client import PlannerClient, PlannerError
 
     # Sanity: the canary really is live data that a leak could carry.
     with psycopg.connect(ADMIN_DSN) as conn:

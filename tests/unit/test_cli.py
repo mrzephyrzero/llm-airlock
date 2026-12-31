@@ -4,7 +4,7 @@
 
 import pytest
 
-from api import cli
+from llm_airlock.api import cli
 
 
 def test_no_command_prints_usage_and_fails(capsys):
@@ -25,7 +25,7 @@ def test_unknown_command(capsys):
 def test_discover_is_routed(monkeypatch):
     seen = {}
     monkeypatch.setattr(
-        "executor.discovery.cli.main", lambda argv: seen.setdefault("a", argv) and 0
+        "llm_airlock.executor.discovery.cli.main", lambda argv: seen.setdefault("a", argv) and 0
     )
     cli.main(["discover", "--csv", "x.csv"])
     assert seen["a"] == ["discover", "--csv", "x.csv"]
@@ -34,6 +34,8 @@ def test_discover_is_routed(monkeypatch):
 def test_mcp_is_routed(monkeypatch):
     pytest.importorskip("mcp")
     seen = {}
-    monkeypatch.setattr("api.mcp_server.main", lambda argv: seen.setdefault("a", argv) and 0)
+    monkeypatch.setattr(
+        "llm_airlock.api.mcp_server.main", lambda argv: seen.setdefault("a", argv) and 0
+    )
     cli.main(["mcp", "--transport", "stdio"])
     assert seen["a"] == ["--transport", "stdio"]

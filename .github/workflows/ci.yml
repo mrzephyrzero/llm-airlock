@@ -40,7 +40,7 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Test — unit, adversarial, integration, MCP, DuckDB (branch coverage of the security core)
-        run: pytest -q --cov=boundary --cov=executor --cov-branch --cov-report=term-missing
+        run: pytest -q --cov=llm_airlock.boundary --cov=llm_airlock.executor --cov-branch --cov-report=term-missing
       - name: Smoke-test the CLI and the zero-config demo dataset
         run: |
           llm-airlock --help

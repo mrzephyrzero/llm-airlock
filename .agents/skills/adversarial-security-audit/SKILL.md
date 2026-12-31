@@ -11,8 +11,8 @@ is irrelevant; only behaviour counts.
 
 ## When
 
-- Before every merge to `main` of a change that touches `boundary/`,
-  `executor/`, `api/`, `planner/` or `demo/dataset/init/`.
+- Before every merge to `main` of a change that touches `llm_airlock/boundary/`,
+  `llm_airlock/executor/`, `llm_airlock/api/`, `llm_airlock/planner/` or `demo/dataset/init/`.
 - Before a core feature is declared done (`AGENTS.md` §4).
 - After any dependency bump of `sqlglot`, `psycopg`, `jsonschema`, `fastapi`,
   `httpx`, or an adapter driver.
@@ -26,8 +26,8 @@ is irrelevant; only behaviour counts.
    token, or database superuser rights unless a scenario says so.
 2. **Work from the diff outward.** Start with what changed (`git diff
    origin/main...HEAD`), then follow every caller and callee of the changed
-   code to the boundary entry points: `api/main.py` routes, `api/mcp_server.py`
-   tools, `api/cli.py`.
+   code to the boundary entry points: `llm_airlock/api/main.py` routes, `llm_airlock/api/mcp_server.py`
+   tools, `llm_airlock/api/cli.py`.
 3. **Every finding needs evidence:** a concrete hostile input, the command or
    test that reproduces it, and the observed outcome. No evidence, no finding;
    no reproduction, say "suspected" explicitly.
@@ -78,7 +78,7 @@ as such.
       parameters; any f-string or `%` formatting into SQL is justified by a
       constant identifier with a `# noqa: S608` reason.
 - [ ] Plan params reach the driver as bound values for every adapter
-      (Postgres, DuckDB, SQL Server, BigQuery); `executor/adapters/params.py`
+      (Postgres, DuckDB, SQL Server, BigQuery); `llm_airlock/executor/adapters/params.py`
       conversions cannot produce SQL text.
 - [ ] The textual rules of `validator._check_template` and the tree rules of
       `sql_ast.parse_template` cannot disagree in a way that lets a payload
@@ -92,7 +92,7 @@ as such.
       (it is configuration, not request input — confirm no route accepts a
       URL); does it follow redirects to internal addresses; is the URL (with a
       presigned credential) ever logged or echoed.
-- [ ] LLM client (`planner/client.py`) base URL and any adapter connection
+- [ ] LLM client (`llm_airlock/planner/client.py`) base URL and any adapter connection
       string: configuration only, never taken from a plan, a question or an
       MCP argument.
 - [ ] Embedded engines (DuckDB, SQLite) cannot read files or URLs
@@ -114,7 +114,7 @@ as such.
 - [ ] `/api/v1` with no `FONDACO_API_TOKEN` set: who can reach it, and what can
       they do (propose, execute already-approved plans).
 
-### 5. Audit log integrity (`boundary/audit.py`)
+### 5. Audit log integrity (`llm_airlock/boundary/audit.py`)
 
 Try to alter or truncate the log **without** `verify_chain()` failing:
 

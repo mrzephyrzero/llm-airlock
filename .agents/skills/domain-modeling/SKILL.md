@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Use automatically whenever a change touches the Plan DSL grammar (boundary/plan_schema.json, boundary/validator.py, boundary/sql_ast.py), the label or policy model (boundary/policy.py, guards.py, approval_policy.py), or the audit record shape (boundary/audit.py). Stress-tests every term against GLOSSARY.md and checks operator precedence, NULL and ambiguous-value handling, and fail-closed (default-deny) behaviour.
+description: Use automatically whenever a change touches the Plan DSL grammar (llm_airlock/boundary/plan_schema.json, llm_airlock/boundary/validator.py, llm_airlock/boundary/sql_ast.py), the label or policy model (llm_airlock/boundary/policy.py, guards.py, approval_policy.py), or the audit record shape (llm_airlock/boundary/audit.py). Stress-tests every term against GLOSSARY.md and checks operator precedence, NULL and ambiguous-value handling, and fail-closed (default-deny) behaviour.
 ---
 
 # domain-modeling
@@ -13,11 +13,11 @@ thing, and to find the cases where they do not before a change lands.
 
 Use this skill without being asked whenever a diff touches any of:
 
-- `boundary/plan_schema.json`, `boundary/validator.py`, `boundary/sql_ast.py`
-- `boundary/policy.py`, `boundary/guards.py`, `boundary/approval_policy.py`
-- `boundary/audit.py`, `demo/dataset/init/04_audit_log.sql`
-- `executor/runner.py` (aggregate semantics, label propagation)
-- `executor/adapters/contract.py` (labels, enum metadata)
+- `llm_airlock/boundary/plan_schema.json`, `llm_airlock/boundary/validator.py`, `llm_airlock/boundary/sql_ast.py`
+- `llm_airlock/boundary/policy.py`, `llm_airlock/boundary/guards.py`, `llm_airlock/boundary/approval_policy.py`
+- `llm_airlock/boundary/audit.py`, `demo/dataset/init/04_audit_log.sql`
+- `llm_airlock/executor/runner.py` (aggregate semantics, label propagation)
+- `llm_airlock/executor/adapters/contract.py` (labels, enum metadata)
 
 It is also called by `grill-with-docs` (Stage 3).
 
@@ -44,7 +44,7 @@ For every operator or construct involved:
 
 - State the precedence and associativity the change assumes.
 - Show the sqlglot tree for at least one ambiguous example per supported
-  dialect in `boundary/sql_ast.py: SUPPORTED_DIALECTS` (`sqlglot.parse_one(sql,
+  dialect in `llm_airlock/boundary/sql_ast.py: SUPPORTED_DIALECTS` (`sqlglot.parse_one(sql,
   read=dialect).__repr__()` in a scratch shell, never in committed code).
 - Verify that the textual rules in `validator._check_template` and the tree rules
   in `sql_ast.parse_template` agree: a template the textual layer accepts must

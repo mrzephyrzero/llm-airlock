@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 the llm-airlock contributors
-"""Approver authentication building blocks (api/auth.py), fail closed."""
+"""Approver authentication building blocks (llm_airlock/api/auth.py), fail closed."""
 
 import pytest
 from fastapi.testclient import TestClient
 
-import api.auth as auth_mod
-from api.auth import (
+import llm_airlock.api.auth as auth_mod
+from llm_airlock.api.auth import (
     BOOTSTRAP_APPROVER,
     MAX_TOKEN_LEN,
     ApproverAuth,
@@ -19,7 +19,7 @@ from api.auth import (
     safe_next,
     session_ttl_from_env,
 )
-from api.main import create_app
+from llm_airlock.api.main import create_app
 from tests.ui_auth import approver_token, sign_in
 from tests.unit.test_api import CountingAdapter, _good_steps
 from tests.unit.test_planner import SequencedLLM
@@ -199,7 +199,7 @@ def test_cli_mints_a_token_and_its_matching_entry(capsys):
 
 
 def _app(tmp_path, **kwargs):
-    from planner.client import PlannerClient
+    from llm_airlock.planner.client import PlannerClient
 
     planner = PlannerClient(
         base_url="https://llm.invalid/v1",

@@ -4,8 +4,8 @@
 
 import pytest
 
-from planner.client import PlannerError
-from planner.demo import PROMPT_VERSION, SCRIPTED_QUESTIONS, DemoPlanner
+from llm_airlock.planner.client import PlannerError
+from llm_airlock.planner.demo import PROMPT_VERSION, SCRIPTED_QUESTIONS, DemoPlanner
 
 
 @pytest.mark.parametrize("question", SCRIPTED_QUESTIONS, ids=range(1, len(SCRIPTED_QUESTIONS) + 1))

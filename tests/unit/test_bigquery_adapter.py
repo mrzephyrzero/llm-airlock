@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from executor.adapters.bigquery import BigQueryAdapter
-from executor.adapters.contract import AdapterError
+from llm_airlock.executor.adapters.bigquery import BigQueryAdapter
+from llm_airlock.executor.adapters.contract import AdapterError
 
 
 class FakeBQ:

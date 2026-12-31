@@ -12,10 +12,10 @@ pytest.importorskip("mcp")
 
 from mcp import Client  # noqa: E402
 
-from api.main import create_app  # noqa: E402
-from api.mcp_server import AirlockAPI, build_server, main  # noqa: E402
-from boundary.approval_policy import ApprovalPolicy  # noqa: E402
-from planner.client import PlannerClient  # noqa: E402
+from llm_airlock.api.main import create_app  # noqa: E402
+from llm_airlock.api.mcp_server import AirlockAPI, build_server, main  # noqa: E402
+from llm_airlock.boundary.approval_policy import ApprovalPolicy  # noqa: E402
+from llm_airlock.planner.client import PlannerClient  # noqa: E402
 from tests.unit.test_api import CountingAdapter, _good_steps  # noqa: E402
 from tests.unit.test_api_v1 import BIG_STEPS  # noqa: E402
 from tests.unit.test_planner import SequencedLLM  # noqa: E402

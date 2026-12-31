@@ -2,8 +2,8 @@
 # Copyright 2026 the llm-airlock contributors
 """Suite-wide setup.
 
-The audit log refuses to run without an HMAC key (boundary/audit.py), and
-`api.main` builds an app at import time. Set a test-only key before any test
+The audit log refuses to run without an HMAC key (llm_airlock/boundary/audit.py), and
+`llm_airlock.api.main` builds an app at import time. Set a test-only key before any test
 module is imported, so the suite exercises the real keyed path everywhere.
 """
 

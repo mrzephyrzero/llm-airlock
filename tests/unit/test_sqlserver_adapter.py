@@ -6,8 +6,8 @@ from datetime import date
 
 import pytest
 
-from executor.adapters.contract import AdapterError
-from executor.adapters.sqlserver import SqlServerAdapter, _force_read_only
+from llm_airlock.executor.adapters.contract import AdapterError
+from llm_airlock.executor.adapters.sqlserver import SqlServerAdapter, _force_read_only
 
 SCHEMA_ROWS = [
     ("orders", "label:internal Orders", 120, "region", "nvarchar", "label:internal"),

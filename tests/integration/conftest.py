@@ -40,6 +40,6 @@ def seeded_database():
 
 @pytest.fixture(scope="session")
 def adapter(seeded_database):
-    from executor.adapters.postgres import PostgresAdapter
+    from llm_airlock.executor.adapters.postgres import PostgresAdapter
 
     return PostgresAdapter(seeded_database)

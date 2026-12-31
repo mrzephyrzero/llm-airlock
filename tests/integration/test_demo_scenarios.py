@@ -31,8 +31,8 @@ ANSWERABLE = [
 def _client(adapter, tmp_path):
     from fastapi.testclient import TestClient
 
-    from api.main import create_app
-    from planner.demo import DemoPlanner
+    from llm_airlock.api.main import create_app
+    from llm_airlock.planner.demo import DemoPlanner
     from tests.ui_auth import sign_in
 
     app = create_app(
@@ -51,7 +51,7 @@ def _ask(client, question):
 
 @pytest.mark.parametrize(("index", "label"), ANSWERABLE, ids=[str(i + 1) for i, _ in ANSWERABLE])
 def test_answerable_scenarios_execute_with_expected_label(adapter, tmp_path, index, label):
-    from planner.demo import SCRIPTED_QUESTIONS
+    from llm_airlock.planner.demo import SCRIPTED_QUESTIONS
 
     client = _client(adapter, tmp_path)
     plan_id, ask_response = _ask(client, SCRIPTED_QUESTIONS[index])
@@ -71,7 +71,7 @@ def test_demo_banner_is_shown(adapter, tmp_path):
 
 
 def test_pii_scenario_is_policy_denied(adapter, tmp_path):
-    from planner.demo import SCRIPTED_QUESTIONS
+    from llm_airlock.planner.demo import SCRIPTED_QUESTIONS
 
     client = _client(adapter, tmp_path)
     plan_id, ask_response = _ask(client, SCRIPTED_QUESTIONS[9])  # customers in Venezia
@@ -87,8 +87,8 @@ def test_pii_scenario_is_policy_denied(adapter, tmp_path):
 def test_full_audit_chain_for_a_demo_request(adapter, tmp_path):
     import json
 
-    from boundary.audit import AuditLog
-    from planner.demo import SCRIPTED_QUESTIONS
+    from llm_airlock.boundary.audit import AuditLog
+    from llm_airlock.planner.demo import SCRIPTED_QUESTIONS
 
     client = _client(adapter, tmp_path)
     plan_id, _ = _ask(client, SCRIPTED_QUESTIONS[0])

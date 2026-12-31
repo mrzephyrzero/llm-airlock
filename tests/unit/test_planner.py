@@ -7,8 +7,8 @@ import json
 import httpx
 import pytest
 
-from executor.adapters.contract import AnnotatedSchema, Column, Table
-from planner.client import PlannerClient, PlannerError
+from llm_airlock.executor.adapters.contract import AnnotatedSchema, Column, Table
+from llm_airlock.planner.client import PlannerClient, PlannerError
 from tests.unit.conftest import VALID_PLAN
 
 SCHEMA = AnnotatedSchema(
