@@ -96,6 +96,7 @@ One line per decision. Dependencies require rationale (operating rule 6). Interf
 | 2026-11-15 | `duckdb` (optional extra `duckdb`, and dev) | Embedded analytical engine for the zero-install local source and demo; has the read-only/external-access/config-lock switches the adapter needs. Imported only when `FONDACO_ADAPTER=duckdb`, by `discover --duckdb`, or by `fondaco demo` |
 | 2026-11-15 | `pyyaml` (optional extra `duckdb`, and dev) | Reads human-edited `schema.yaml` labels files with `safe_load` (no object construction). JSON labels files need nothing; stdlib has no YAML parser |
 | 2026-12-31 | `sqlglot` pin narrowed to `>=30.31,<30.41` | 30.41.0 (2026-12-17) changed the parser: `CROSS JOIN … ON` no longer parses, so `test_cross_join_detection` gets the fail-closed `unresolved` instead of `detected`. A parser bump is a security change (`AGENTS.md` §2.2), so releases stay on versions the suite has passed on until 30.41 is reviewed |
+| 2026-12-31 | `sqlglot` pin raised to `>=30.31,<30.42` after review of 30.41.0 | The parser and optimizer diff was read, and 19,386 templates (every one in the test suite, plus generated ones, over six dialects) were labeled with 30.40 and 30.41. The only differences are `CROSS`/`NATURAL JOIN` with a condition, now a parse error on Postgres and DuckDB; no label got lower. The upper bound stays at the last reviewed minor version |
 
 ## Sign-offs
 

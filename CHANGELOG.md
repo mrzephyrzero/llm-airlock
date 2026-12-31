@@ -8,6 +8,12 @@ that a version number protects is the three frozen documents in `design/`, the
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts `sqlglot` 30.41. For PostgreSQL and DuckDB it refuses `CROSS JOIN` and
+  `NATURAL JOIN` with an `ON` or `USING` clause, which neither database allows, so
+  such a template is now rejected as `sql_parse_error`.
+
 ## [1.0.0] — 2026-12-31
 
 First tagged release. llm-airlock V1 is a reference architecture with a working

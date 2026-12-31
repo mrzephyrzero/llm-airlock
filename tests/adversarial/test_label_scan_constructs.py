@@ -26,6 +26,8 @@ Each test asserts the mechanism through `_why`, so a change in *why* a
 construct is denied fails loudly even when the verdict stays the same.
 """
 
+import pytest
+
 from llm_airlock.boundary.policy import Label, analyze_query, query_label
 
 LABELS = {
@@ -57,9 +59,18 @@ def _why(template: str) -> str:
 
 
 def test_cross_join_detection():
-    t = "SELECT c.email FROM orders o CROSS JOIN customers c ON true"
+    t = "SELECT c.email FROM orders o CROSS JOIN customers c"
     assert query_label(t, LABELS) == Label.RESTRICTED
     assert _why(t) == "detected"
+
+
+@pytest.mark.parametrize("condition", ["ON true", "USING (id)"])
+@pytest.mark.parametrize("join", ["CROSS JOIN", "NATURAL JOIN"])
+def test_cross_or_natural_join_with_a_condition_stays_restricted(join, condition):
+    # PostgreSQL has no such syntax. sqlglot accepted it up to 30.40 and refuses
+    # it from 30.41, so the mechanism depends on the version; the label must not.
+    t = f"SELECT c.email FROM orders o {join} customers c {condition}"  # noqa: S608 -- labeled, never run
+    assert query_label(t, LABELS) == Label.RESTRICTED
 
 
 def test_join_using_detection():
