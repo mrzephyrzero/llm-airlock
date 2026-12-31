@@ -26,16 +26,13 @@ vulnerability reporting:
 
 1. Open the repository's **Security** tab.
 2. Click **Report a vulnerability**.
-3. Describe the issue, affected component (`/boundary`, `/executor`,
-   `/planner`, `/api`), and a reproduction if you have one.
+3. Describe the issue, affected component (`llm_airlock/boundary`,
+   `llm_airlock/executor`, `llm_airlock/planner`, `llm_airlock/api`), and a reproduction if you have one.
 
 This is the sole disclosure channel. Please do **not** open public issues or
 pull requests for security findings before the report has been triaged, and
 please do not disclose publicly until a fix or an accepted-risk statement is
 in place.
-
-> Maintainer note: enable *Settings → Code security → Private vulnerability
-> reporting* on the repository so the button above is available.
 
 ## Response expectation (honest)
 

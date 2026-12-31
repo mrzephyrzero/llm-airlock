@@ -8,13 +8,11 @@ guards and audit log are all implemented, and the adversarial pass documented in
 [`design/threat-model.md`](design/threat-model.md) is closed — 14 attacks, one
 critical found and fixed (CRIT-1), no known critical findings open.
 
-Two release items are open and are the maintainer's to close, stated here rather
+One release item is open and is the maintainer's to close, stated here rather
 than left implied:
 
 - The clean-machine test (fresh clone → `docker compose up` → walkthrough in ≤ 5
   minutes) has been run by the author, but not yet repeated by anyone else.
-- GitHub private vulnerability reporting — the sole disclosure channel named in
-  [`SECURITY.md`](SECURITY.md) — is not yet enabled on the repository.
 
 ## INTERFACE_CHANGE_REQUEST
 
